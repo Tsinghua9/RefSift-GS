@@ -16,6 +16,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-475569?style=for-the-badge&amp;logo=apache&amp;logoColor=white" alt="License Apache-2.0"></a>
   </p>
   <p><strong>RefSift-GS learns which pixels to trust in well-exposed reference images. It recovers scene details in difficult lighting while suppressing objects that appear only in a reference.</strong></p>
+  <p>If you find our work useful, please consider giving this repository a star ⭐ and <a href="#citation">citing our paper</a>.</p>
   <p><a href="#quick-start">Quick start</a> · <a href="docs/data.md">Data and weights</a> · <a href="docs/reproduction.md">Reproduction</a> · <a href="#citation">Citation</a></p>
 </div>
 
