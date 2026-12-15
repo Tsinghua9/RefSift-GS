@@ -1,0 +1,15 @@
+{
+  "dataset": "mip360",
+  "reference_mode": "paired",
+  "observation_dir": "images_8_variance",
+  "data_factor": 8,
+  "evaluation_dir": "images_8",
+  "steps": 7000,
+  "warmup_steps": 1000,
+  "trust_start": 2000,
+  "adaptive_gate": true,
+  "trust_floor": 0.95,
+  "trust_blend": 0.5,
+  "trust_loss_weight": 0.001,
+  "negative_seed_weight": 0.25
+}

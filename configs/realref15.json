@@ -1,0 +1,8 @@
+{
+  "dataset": "handheld",
+  "reference_mode": "unpaired",
+  "steps": 10000,
+  "warmup_steps": 2000,
+  "trust_start": 2000,
+  "adaptive_gate": false
+}

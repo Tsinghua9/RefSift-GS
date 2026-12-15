@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RefSift-GS: Reference Sifting in 3D Gaussian Splatting for Novel View Synthesis Under Challenging Illumination · AAAI 2027</title>
+  <link rel="canonical" href="https://tsinghua9.github.io/RefSift-GS/">
+  <meta name="citation_title" content="RefSift-GS: Reference Sifting in 3D Gaussian Splatting for Novel View Synthesis Under Challenging Illumination">
+  <meta name="citation_author" content="Zhang, Qinghua">
+  <meta name="citation_author" content="Li, Bing">
+  <meta name="citation_author" content="Jin, Tong">
+  <meta name="citation_author" content="Wang, Haiguang">
+  <meta name="citation_author" content="Li, Jingzheng">
+  <meta name="citation_author" content="Du, Sean">
+  <meta name="citation_author" content="Wang, Wuqi">
+  <meta name="citation_author" content="Liu, Yunpeng">
+  <meta name="citation_date" content="2026/12/14">
+  <meta name="citation_arxiv_id" content="2612.21736">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.21736">
+  <meta name="description" content="RefSift-GS learns where to trust well-exposed references for novel view synthesis. Explore results on LOM, Mip-NeRF360-varying and RealRef-15.">
+  <link rel="icon" href="static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/site.css">
+  <script defer src="static/site.js"></script>
+</head>
+<body id="top">
+  <nav class="topbar" aria-label="Page navigation">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g transform="rotate(-33 24 24)" fill="currentColor" stroke="currentColor" stroke-width="2.15">
+              <ellipse cx="24" cy="16" rx="19" ry="8.5" fill-opacity=".06"/>
+              <ellipse cx="24" cy="24" rx="19" ry="8.5" fill-opacity=".12"/>
+              <ellipse cx="24" cy="32" rx="19" ry="8.5" fill-opacity=".18"/>
+            </g>
+        </svg>
+        RefSift-GS
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">
+        Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div id="navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <div class="wrap">
+      <p class="venue">AAAI 2027</p>
+      <h1>
+        <span class="name">RefSift-GS</span>
+        <span class="title-line">Reference Sifting in 3D Gaussian Splatting</span>
+        for Novel View Synthesis Under Challenging Illumination
+      </h1>
+      <p class="authors">
+        <span>Qinghua Zhang<sup>1,2</sup></span>
+        <span>Bing Li<sup>3,*</sup></span>
+        <span>Tong Jin<sup>1,2</sup></span>
+        <span>Haiguang Wang<sup>1,2</sup></span>
+        <span>Jingzheng Li<sup>4</sup></span>
+        <span>Sean Du<sup>3</sup></span>
+        <span>Wuqi Wang<sup>5</sup></span>
+        <span>Yunpeng Liu<sup>2</sup></span>
+      </p>
+      <div class="affiliations">
+        <span><sup>1</sup> University of Chinese Academy of Sciences, Beijing, China</span>
+        <span><sup>2</sup> Shenyang Institute of Automation, Chinese Academy of Sciences, Shenyang, China</span>
+        <span><sup>3</sup> Nanyang Technological University, Singapore</span>
+        <span><sup>4</sup> Zhongguancun Laboratory, Beijing, China</span>
+        <span><sup>5</sup> School of Information Engineering, Chang'an University, Xi'an, China</span>
+      </div>
+      <p class="corresponding"><sup>*</sup> Corresponding author</p>
+      <nav class="resources" aria-label="Paper and resources">
+        <a href="https://arxiv.org/abs/2612.21736" title="arXiv:2612.21736">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M9 13h6m-6 4h4"/></svg>arXiv
+        </a>
+        <a href="https://arxiv.org/pdf/2612.21736" title="Full paper with technical appendix (16 pages)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF
+        </a>
+        <a href="https://github.com/Tsinghua9/RefSift-GS">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code
+        </a>
+        <a href="https://huggingface.co/datasets/Qinghua9/RefSift-GS-Data" title="Explore RealRef-15 on Hugging Face">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>RealRef-15
+        </a>
+        <a href="https://huggingface.co/datasets/Qinghua9/RefSift-GS-Data/resolve/main/RefSift-GS-demo.zip" title="Download the scene 09 demo and checkpoint (ZIP)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>Demo
+        </a>
+      </nav>
+      <p class="availability">arXiv:2612.21736 · 16 pages including the technical appendix</p>
+      <figure class="hero card">
+        <a class="expand" href="static/motivation.webp" aria-label="Figure 1 · Motivation">
+          <img src="static/motivation.webp" width="2660" height="1086" fetchpriority="high"
+               alt="Figure 1. Dark and overexposed views obscure two chairs. An extra cat in the reference reappears under dense supervision. RefGuard and PG-Trust downweight the cat.">
+        </a>
+        <figcaption><strong>Figure 1.</strong> RefSift-GS recovers the chairs and suppresses the cat seen only in the reference.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="abstract" class="band">
+      <div class="wrap card abstract">
+        <h2>Abstract</h2>
+        <p>Low light and overexposure can hide details needed for 3D reconstruction. A well-exposed reference can reveal those details, but it may also show objects that have moved or disappeared. Supervising every pixel can copy these objects into novel views.</p>
+        <p><strong>RefSift-GS</strong> estimates which reference pixels to trust and combines evidence across views through shared 3D Gaussians. This changes how we train the scene while keeping the renderer unchanged. Across three datasets, including our handheld RealRef-15 captures, RefSift-GS reduces ghosting and improves novel view synthesis over dense supervision with the same inputs.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="band">
+      <div class="wrap" id="comparisons">
+        <h2>Interactive Demo</h2>
+        <div class="tabs" role="tablist" aria-label="Comparison dataset" hidden>
+          <button type="button" role="tab" id="tab-real" aria-selected="true" aria-controls="realref-15">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6 1.7-2h4.6L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>RealRef-15 <small>(Handheld)</small></span>
+          </button>
+          <button type="button" role="tab" id="tab-lom" aria-selected="false" aria-controls="lom" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>
+            <span>LOM <small>(Low-light &amp; Overexposure)</small></span>
+          </button>
+        </div>
+        <p id="instructions">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M6 8l-4 4 4 4m-4-4h7m9-4 4 4-4 4m4-4h-7"/></svg>
+          Drag the divider or use the arrow keys to compare.
+        </p>
+
+        <div id="realref-15" role="tabpanel" aria-labelledby="tab-real">
+          <div class="pairs">
+            <article class="scene card">
+              <div class="scene-header">
+                <h3><span>09</span> E-bicycle in the snow</h3>
+                <button type="button" class="enlarge" aria-label="Enlarge comparison for E-bicycle in the snow" title="Enlarge comparison">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="comparison" style="--split:66%">
+                <img src="static/snow-refsift.webp" width="960" height="540" loading="lazy" alt="RefSift-GS reveals the rear wheel of the e-bicycle.">
+                <img class="dense" src="static/snow-dense.webp" width="960" height="540" loading="lazy" alt="Luminance-GS† reconstructs the yellow toy beside the e-bicycle.">
+                <span class="label left" aria-hidden="true">Luminance-GS†</span>
+                <span class="label right" aria-hidden="true">RefSift-GS</span>
+                <span class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span>
+                <input type="range" min="0" max="100" value="66" aria-describedby="instructions"
+                       aria-label="E-bicycle in the snow, Luminance-GS† on the left and RefSift-GS on the right">
+              </div>
+              <div class="inputs">
+                <figure><a href="static/snow-low.webp"><img src="static/snow-low.webp" width="640" height="360" loading="lazy" alt="Dark e-bicycle scene"></a><figcaption>Low-light input</figcaption></figure>
+                <figure><a href="static/snow-reference.webp"><img src="static/snow-reference.webp" width="640" height="360" loading="lazy" alt="A yellow toy stands next to the wheel"></a><figcaption>Reference</figcaption></figure>
+                <figure><a href="static/snow-target.webp"><img src="static/snow-target.webp" width="640" height="360" loading="lazy" alt="Clean e-bicycle test view in the snow"></a><figcaption>Ground truth</figcaption></figure>
+              </div>
+            </article>
+            <article class="scene card">
+              <div class="scene-header">
+                <h3><span>07</span> Mechanical keyboard</h3>
+                <button type="button" class="enlarge" aria-label="Enlarge comparison for Mechanical keyboard" title="Enlarge comparison">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="comparison" style="--split:51%">
+                <img src="static/keyboard-refsift.webp" width="960" height="540" loading="lazy" alt="RefSift-GS recovers the middle keys and their lettering.">
+                <img class="dense" src="static/keyboard-dense.webp" width="960" height="540" loading="lazy" alt="Luminance-GS† leaves a translucent beige case across the keys.">
+                <span class="label left" aria-hidden="true">Luminance-GS†</span>
+                <span class="label right" aria-hidden="true">RefSift-GS</span>
+                <span class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span>
+                <input type="range" min="0" max="100" value="51" aria-describedby="instructions"
+                       aria-label="Mechanical keyboard, Luminance-GS† on the left and RefSift-GS on the right">
+              </div>
+              <div class="inputs">
+                <figure><a href="static/keyboard-low.webp"><img src="static/keyboard-low.webp" width="640" height="360" loading="lazy" alt="Low-light keyboard scene"></a><figcaption>Low-light input</figcaption></figure>
+                <figure><a href="static/keyboard-reference.webp"><img src="static/keyboard-reference.webp" width="640" height="360" loading="lazy" alt="Beige case resting on the keyboard"></a><figcaption>Reference</figcaption></figure>
+                <figure><a href="static/keyboard-target.webp"><img src="static/keyboard-target.webp" width="640" height="360" loading="lazy" alt="Clean keyboard test view"></a><figcaption>Ground truth</figcaption></figure>
+              </div>
+            </article>
+          </div>
+          <p class="note">Each pair shows the same held-out view. The low-light input and reference were captured along independent camera paths.</p>
+        </div>
+
+        <div id="lom" role="tabpanel" aria-labelledby="tab-lom">
+          <div class="pairs">
+            <article class="scene card">
+              <div class="scene-header">
+                <h3><span>buu</span> Low light</h3>
+                <button type="button" class="enlarge" aria-label="Enlarge comparison for Low light" title="Enlarge comparison">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="comparison" style="--split:61%">
+                <img src="static/low_buu_refsift_gs.webp" width="499" height="374" loading="lazy" alt="RefSift-GS reveals the color checker and the tabletop.">
+                <img class="dense" src="static/low_buu_luminance_gs_dagger.webp" width="499" height="374" loading="lazy" alt="Luminance-GS† copies a cat in front of the color checker.">
+                <span class="label left" aria-hidden="true">Luminance-GS†</span>
+                <span class="label right" aria-hidden="true">RefSift-GS</span>
+                <span class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span>
+                <input type="range" min="0" max="100" value="61" aria-describedby="instructions"
+                       aria-label="Low light, Luminance-GS† on the left and RefSift-GS on the right">
+              </div>
+            </article>
+            <article class="scene card">
+              <div class="scene-header">
+                <h3><span>shrub</span> Overexposure</h3>
+                <button type="button" class="enlarge" aria-label="Enlarge comparison for Overexposure" title="Enlarge comparison">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="comparison" style="--split:52%">
+                <img src="static/over_shrub_refsift_gs.webp" width="499" height="374" loading="lazy" alt="RefSift-GS recovers foliage around the color checker.">
+                <img class="dense" src="static/over_shrub_luminance_gs_dagger.webp" width="499" height="374" loading="lazy" alt="Luminance-GS† shows a ghost in the foliage.">
+                <span class="label left" aria-hidden="true">Luminance-GS†</span>
+                <span class="label right" aria-hidden="true">RefSift-GS</span>
+                <span class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span>
+                <input type="range" min="0" max="100" value="52" aria-describedby="instructions"
+                       aria-label="Overexposure, Luminance-GS† on the left and RefSift-GS on the right">
+              </div>
+            </article>
+          </div>
+          <figure class="grid-figure card">
+            <figcaption><strong>LOM comparisons</strong> <span>Yellow boxes mark the enlarged regions. Select the figure to zoom in.</span></figcaption>
+            <a class="expand" href="static/lom_qualitative.webp" aria-label="LOM · Full comparison">
+              <img src="static/lom_qualitative.webp" width="2185" height="1422" loading="lazy"
+                   alt="LOM comparisons for buu and shrub with identical crops across native Luminance-GS, dense Luminance-GS, RefSift-GS and ground truth.">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="band">
+      <div class="wrap">
+        <h2>Method</h2>
+        <figure class="framework card">
+          <a class="expand" href="static/framework.webp" aria-label="Method · RefGuard and PG-Trust">
+            <img src="static/framework.webp" width="2550" height="1020"
+                 alt="Two appearance branches share Gaussian geometry. RefGuard estimates pixel reliability. PG-Trust projects learned Gaussian trust into the view to refine supervision.">
+          </a>
+        </figure>
+        <div class="explanation">
+          <div>
+            <h3>RefGuard</h3>
+            <p>We compare each reference with a render at the same camera pose. RGB differences and agreement between frozen DINOv2 features indicate where the two images depict the same content.</p>
+          </div>
+          <div>
+            <h3>PG-Trust</h3>
+            <p>Confident pixels teach each Gaussian a trust value shared across views. Projecting that trust back into the image reduces the weight of uncertain pixels where visible geometry supports the estimate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="band">
+      <div class="wrap">
+        <div class="highlights" aria-label="Selected PSNR gains over Luminance-GS†">
+          <article class="card">
+            <strong>+4.33 <small>dB</small></strong>
+            <h3>RealRef-15</h3>
+            <p>15 handheld captures</p>
+          </article>
+          <article class="card">
+            <strong>+3.52 <small>dB</small></strong>
+            <h3>LOM Low-light</h3>
+            <p>5 scenes, Mild</p>
+          </article>
+          <article class="card">
+            <strong>+2.86 <small>dB</small></strong>
+            <h3>Mip-NeRF360-varying</h3>
+            <p>3 scenes, Severe</p>
+          </article>
+        </div>
+        <h2>Quantitative Results</h2>
+        <p class="intro">Luminance-GS† uses the same inputs and supervises every reference pixel.
+          For LOM, we use held-out PSNR to select runs and checkpoints as described in the <a href="https://arxiv.org/pdf/2612.21736">paper</a>.</p>
+        <table>
+          <caption>PSNR ↑ (dB) <span>/</span> SSIM ↑ <span>/</span> LPIPS ↓ <span>·</span> Tables 1, 2 and 4</caption>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark</th>
+              <th scope="col">Luminance-GS†</th>
+              <th scope="col">RefSift-GS</th>
+              <th scope="col" class="gain">Δ PSNR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">LOM low-light<small>Mild, 5 scenes</small></th>
+              <td data-method="Luminance-GS†">20.10 / 0.809 / 0.271</td>
+              <td data-method="RefSift-GS">23.62 / 0.854 / 0.231</td>
+              <td class="gain">+3.52 dB</td>
+            </tr>
+            <tr>
+              <th scope="row">LOM overexposure<small>Mild, 5 scenes</small></th>
+              <td data-method="Luminance-GS†">19.62 / 0.809 / 0.274</td>
+              <td data-method="RefSift-GS">23.10 / 0.858 / 0.234</td>
+              <td class="gain">+3.48 dB</td>
+            </tr>
+            <tr>
+              <th scope="row">Mip-NeRF360-varying<small>Severe, 3 scenes</small></th>
+              <td data-method="Luminance-GS†">18.71 / 0.708 / 0.274</td>
+              <td data-method="RefSift-GS">21.57 / 0.747 / 0.237</td>
+              <td class="gain">+2.86 dB</td>
+            </tr>
+            <tr>
+              <th scope="row">RealRef-15<small>Real handheld, 15 captures</small></th>
+              <td data-method="Luminance-GS†">17.32 / 0.841 / 0.304</td>
+              <td data-method="RefSift-GS">21.65 / 0.874 / 0.245</td>
+              <td class="gain">+4.33 dB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="citation" class="band">
+      <h2>BibTeX</h2>
+      <p class="citation-links">
+        <a href="static/refsift-gs.bib" download>AAAI 2027 BibTeX</a>
+        <span aria-hidden="true">·</span>
+        <a href="static/refsift-gs-arxiv.bib" download>arXiv 2026 BibTeX</a>
+      </p>
+      <div class="citation-box card">
+        <button type="button" id="copy" aria-label="Copy BibTeX">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>
+          <span aria-live="polite">Copy</span>
+        </button>
+        <pre><code id="bibtex">@inproceedings{zhang2027refsiftgs,
+  title = {{RefSift-GS}: Reference Sifting in {3D} Gaussian Splatting for Novel View Synthesis Under Challenging Illumination},
+  author = {Zhang, Qinghua and Li, Bing and Jin, Tong and Wang, Haiguang and
+            Li, Jingzheng and Du, Sean and Wang, Wuqi and Liu, Yunpeng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  eprint = {2612.21736},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.21736}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>RefSift-GS · AAAI 2027</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <strong id="viewer-title"></strong>
+      <button class="close" type="button" aria-label="Close enlarged view" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer-body"></div>
+  </dialog>
+</body>
+</html>

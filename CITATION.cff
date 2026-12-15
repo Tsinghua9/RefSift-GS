@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: If you use RefSift-GS, please cite the conference paper below.
+title: RefSift-GS
+type: software
+authors:
+- family-names: Zhang
+  given-names: Qinghua
+- family-names: Li
+  given-names: Bing
+- family-names: Jin
+  given-names: Tong
+- family-names: Wang
+  given-names: Haiguang
+- family-names: Li
+  given-names: Jingzheng
+- family-names: Du
+  given-names: Sean
+- family-names: Wang
+  given-names: Wuqi
+- family-names: Liu
+  given-names: Yunpeng
+repository-code: https://github.com/Tsinghua9/RefSift-GS
+url: https://tsinghua9.github.io/RefSift-GS/
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: 'RefSift-GS: Reference Sifting in 3D Gaussian Splatting for Novel View Synthesis Under Challenging Illumination'
+  authors:
+  - family-names: Zhang
+    given-names: Qinghua
+  - family-names: Li
+    given-names: Bing
+  - family-names: Jin
+    given-names: Tong
+  - family-names: Wang
+    given-names: Haiguang
+  - family-names: Li
+    given-names: Jingzheng
+  - family-names: Du
+    given-names: Sean
+  - family-names: Wang
+    given-names: Wuqi
+  - family-names: Liu
+    given-names: Yunpeng
+  collection-title: Proceedings of the AAAI Conference on Artificial Intelligence
+  year: 2027
+  url: https://arxiv.org/abs/2612.21736
+  identifiers:
+  - type: other
+    value: 'arXiv:2612.21736'
+    description: Computer Vision and Pattern Recognition (cs.CV)
+  - type: url
+    value: https://arxiv.org/pdf/2612.21736
+    description: Preprint with technical appendix

@@ -1,0 +1,125 @@
+--- a/train_underexposed.py
++++ b/train_underexposed.py
+@@ -25,2 +25,4 @@
+ from ciconv2d import CIConv2d
++from PIL import Image
++from utils.general_utils import PILtoTorch
+ 
+@@ -56,2 +58,40 @@
+ 
++
++def load_reference_targets(reference_dir, cameras):
++    if not reference_dir:
++        return None
++
++    reference_dir = os.path.abspath(reference_dir)
++    if not os.path.isdir(reference_dir):
++        raise FileNotFoundError(f"Reference directory does not exist: {reference_dir}")
++
++    reference_paths = {}
++    for filename in os.listdir(reference_dir):
++        path = os.path.join(reference_dir, filename)
++        if os.path.isfile(path):
++            reference_paths[os.path.splitext(filename)[0].lower()] = path
++
++    targets = {}
++    missing = []
++    for camera in cameras:
++        path = reference_paths.get(camera.image_name.lower())
++        if path is None:
++            missing.append(camera.image_name)
++            continue
++
++        with Image.open(path) as image:
++            image = image.convert("RGB")
++            target = PILtoTorch(image, (camera.image_width, camera.image_height))[:3]
++        targets[camera.image_name] = target.to(camera.original_image.device)
++
++    if missing:
++        missing_list = ", ".join(sorted(missing))
++        raise FileNotFoundError(
++            f"Missing reference targets for {len(missing)} training cameras in "
++            f"{reference_dir}: {missing_list}"
++        )
++
++    print(f"Loaded {len(targets)} contaminated reference targets from {reference_dir}")
++    return targets
++
+ def prepare_output_and_logger(args):    
+@@ -77,3 +117,3 @@
+ 
+-def training(dataset, save_dir, opt, pipe, testing_iterations, saving_iterations, debug_from):
++def training(dataset, save_dir, opt, pipe, testing_iterations, saving_iterations, debug_from, seed, reference_dir):
+     #loss_smooth = SmoothLoss().cuda()
+@@ -84,3 +124,3 @@
+ 
+-    set_seed(10) 
++    set_seed(seed)
+     first_iter = 0
+@@ -100,2 +140,3 @@
+     trainCameras = scene.getTrainCameras().copy()
++    reference_targets = load_reference_targets(reference_dir, trainCameras)
+     gaussians.compute_3D_filter(cameras=trainCameras) 
+@@ -138,6 +179,9 @@
+ 
+-        target = opt.exposure
+         low_image = viewpoint_cam.low_image
+-        low_mean = low_image.mean()
+-        target_image = torch.clamp(low_image * (target/low_mean), 0, 1)
++        if reference_targets is None:
++            target = opt.exposure
++            low_mean = low_image.mean()
++            target_image = torch.clamp(low_image * (target/low_mean), 0, 1)
++        else:
++            target_image = reference_targets[viewpoint_cam.image_name]
+         
+@@ -288,2 +332,24 @@
+     parser.add_argument("--configs", type=str, default = "")
++    parser.add_argument(
++        "--seed",
++        type=int,
++        default=10,
++        help="Random seed used by the training loop.",
++    )
++    parser.add_argument(
++        "--override_iterations",
++        type=int,
++        default=None,
++        help="Override the iteration count after loading the scene config.",
++    )
++    parser.add_argument(
++        "--reference_dir",
++        type=str,
++        default="",
++        help=(
++            "Optional pose-aligned reference directory. When provided, these images "
++            "replace the enhanced-branch pseudo targets while clean held-out images "
++            "remain the evaluation targets."
++        ),
++    )
+ 
+@@ -291,3 +357,2 @@
+     args = parser.parse_args(sys.argv[1:])
+-    args.save_iterations.append(args.iterations)
+ 
+@@ -298,2 +363,7 @@
+         args = merge_hparams(args, config)
++
++    if args.override_iterations is not None:
++        args.iterations = args.override_iterations
++    if args.iterations not in args.save_iterations:
++        args.save_iterations.append(args.iterations)
+     
+@@ -301,3 +371,4 @@
+ 
+-    #safe_state(args.quiet)
++    # Initialize global runtime state before training applies its fixed seed.
++    safe_state(args.quiet)
+     training(dataset=lp.extract(args),
+@@ -308,3 +379,5 @@
+              saving_iterations=args.save_iterations, 
+-             debug_from=args.debug_from)
++             debug_from=args.debug_from,
++             seed=args.seed,
++             reference_dir=args.reference_dir)
+ 

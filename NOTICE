@@ -1,0 +1,36 @@
+RefSift-GS
+
+Model, training and data loading
+Adapted from Luminance-GS by Ziteng Cui, Xuangeng Chu and Tatsuya Harada.
+https://github.com/cuiziteng/Luminance-GS
+The dual-appearance pipeline, tone objectives, normalization and density
+control have been adapted for reference filtering, independent cameras,
+target replacement and checkpoint evaluation. The upstream license in
+Luminance-GS/LICENSE matches the Apache 2.0 text in LICENSE.
+
+CUDA rasterization
+Based on the gsplat 1.0.0 code line and the dual-appearance implementation
+in Luminance-GS.
+https://github.com/nerfstudio-project/gsplat
+This distribution uses a reduced set of kernels, local bindings, a JIT
+build and a shared projection for two appearance branches. See
+licenses/gsplat.txt for the v1.0.0 license.
+
+Backbone
+The feature extractor loads the official DINOv2 ViT-S/14 with registers
+from Meta. The backbone and pretrained parameters are obtained separately.
+https://github.com/facebookresearch/dinov2
+See licenses/dinov2.txt. LPIPS uses TorchMetrics and the torchvision
+AlexNet weights obtained separately. The paired camera reader uses
+Ricardo Martin-Brualla's pycolmap package as an external dependency.
+
+Scope
+The source-code license does not grant rights to the paper, figures,
+datasets, pretrained parameters or foreground image assets.
+
+Baseline adaptation
+patches/lita_reference.patch records the changes made to the external
+LITA-GS train_underexposed.py (revision cae54dc) for matched reference supervision, fixed
+seeding and iteration control. The external project is by Han Zhou,
+Wei Dong and Jun Chen. Its original source is obtained separately.
+https://github.com/LowLevelAI/LITA-GS

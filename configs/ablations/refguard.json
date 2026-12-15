@@ -1,0 +1,16 @@
+{
+  "dataset": "lom",
+  "reference_mode": "paired",
+  "observation_dir": "low",
+  "steps": 10000,
+  "warmup_steps": 1000,
+  "trust_start": 1000,
+  "adaptive_gate": true,
+  "save_steps": [
+    5000,
+    7000
+  ],
+  "cue": "hybrid",
+  "refinement": "none",
+  "seed": 42
+}

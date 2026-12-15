@@ -1,0 +1,52 @@
+{
+  "colmap_subdir": "colmap_sparse",
+  "reference_subdir": "high",
+  "output_image_subdir": "high",
+  "target_mask_ratio": 0.15,
+  "radius_scale": 1.28,
+  "seed": 42,
+  "opacity": 0.96,
+  "object_type": "asset_card",
+  "scenes": {
+    "bike": {
+      "center_world": [
+        -0.7701168584635905,
+        -0.0733118849765308,
+        24.046690752788265
+      ],
+      "radius_world": 7.939932365866244
+    },
+    "buu": {
+      "center_world": [
+        -2.3779740033877927,
+        -1.725286802213829,
+        23.5274736097205
+      ],
+      "radius_world": 3.86036031890695
+    },
+    "chair": {
+      "center_world": [
+        0.25604136942882594,
+        -2.0176694284237193,
+        11.973816450120033
+      ],
+      "radius_world": 2.910996063722846
+    },
+    "shrub": {
+      "center_world": [
+        2.016435838613574,
+        1.2488927811267778,
+        24.274120446170894
+      ],
+      "radius_world": 6.696382058945191
+    },
+    "sofa": {
+      "center_world": [
+        0.3608338169975106,
+        -2.6812827208342704,
+        20.502795465181368
+      ],
+      "radius_world": 6.341157134340822
+    }
+  }
+}

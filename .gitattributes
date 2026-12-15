@@ -1,0 +1,2 @@
+# Patch context includes the upstream file's original spaces and line endings.
+patches/*.patch -text whitespace=-blank-at-eol,-blank-at-eof

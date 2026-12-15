@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="58" viewBox="0 0 280 58" role="img" aria-label="RefSift-GS">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 5)" color="#2563eb">
+    <g transform="rotate(-33 24 24)" fill="currentColor" stroke="currentColor" stroke-width="2.15">
+      <ellipse cx="24" cy="16" rx="19" ry="8.5" fill-opacity=".06"/>
+      <ellipse cx="24" cy="24" rx="19" ry="8.5" fill-opacity=".12"/>
+      <ellipse cx="24" cy="32" rx="19" ry="8.5" fill-opacity=".18"/>
+    </g>
+  </g>
+  <text x="56" y="45" textLength="221" lengthAdjust="spacingAndGlyphs" fill="url(#ink)"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="-2">RefSift-GS</text>
+</svg>
